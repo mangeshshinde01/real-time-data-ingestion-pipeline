@@ -1,0 +1,11 @@
+source:
+  type: kafka
+  topic: iot.telemetry
+  settings:
+    bootstrap.servers: localhost:9092
+    group.id: iot-ingestion
+schema_dir: schemas
+devices: config/devices.yaml
+warehouse: data/warehouse.db
+metrics_path: data/metrics.prom
+batch: {batch_size: 500, max_wait_seconds: 5}

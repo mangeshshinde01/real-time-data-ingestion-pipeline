@@ -1,0 +1,13 @@
+version: 1
+fields:
+  - {name: device_id, type: string, required: true, aliases: [device, sensor_id]}
+  - {name: event_time, type: timestamp, required: true, aliases: [ts, timestamp]}
+  - name: temperature_c
+    type: float
+    minimum: -50
+    maximum: 150
+    aliases:
+      - temp
+      - temperature
+      - {name: temp_f, convert: fahrenheit_to_celsius}
+  - {name: battery_pct, type: integer, minimum: 0, maximum: 100, aliases: [battery]}

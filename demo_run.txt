@@ -1,0 +1,45 @@
+$ python scripts/produce.py
+produced 1000 events
+$ python -m iot_pipeline run --drain
+2026-12-03 14:31:12,531 WARNING iot_pipeline.monitoring: ALERT {"severity": "warning", "message": "schema drift: missing_field field=battery_pct version=1"}
+2026-12-03 14:31:12,531 INFO iot_pipeline.pipeline: batch of 100 processed in 0.01s
+2026-12-03 14:31:12,536 INFO iot_pipeline.pipeline: batch of 100 processed in 0.00s
+2026-12-03 14:31:12,543 INFO iot_pipeline.pipeline: batch of 100 processed in 0.01s
+2026-12-03 14:31:12,549 INFO iot_pipeline.pipeline: batch of 100 processed in 0.01s
+2026-12-03 14:31:12,557 WARNING iot_pipeline.monitoring: ALERT {"severity": "warning", "message": "schema drift: type_coerced field=humidity_pct version=2 str"}
+2026-12-03 14:31:12,557 INFO iot_pipeline.pipeline: batch of 100 processed in 0.01s
+2026-12-03 14:31:12,564 INFO iot_pipeline.pipeline: batch of 100 processed in 0.01s
+2026-12-03 14:31:12,570 INFO iot_pipeline.pipeline: batch of 100 processed in 0.01s
+2026-12-03 14:31:12,580 INFO iot_pipeline.pipeline: batch of 100 processed in 0.01s
+2026-12-03 14:31:12,586 ERROR iot_pipeline.monitoring: ALERT {"severity": "critical", "message": "schema drift: unknown_version field=schema_version version=3"}
+2026-12-03 14:31:12,586 WARNING iot_pipeline.monitoring: ALERT {"severity": "warning", "message": "schema drift: missing_field field=battery_pct version=2"}
+2026-12-03 14:31:12,586 WARNING iot_pipeline.monitoring: ALERT {"severity": "warning", "message": "schema drift: missing_field field=humidity_pct version=2"}
+2026-12-03 14:31:12,586 WARNING iot_pipeline.monitoring: ALERT {"severity": "warning", "message": "schema drift: missing_field field=firmware version=2"}
+2026-12-03 14:31:12,586 WARNING iot_pipeline.monitoring: ALERT {"severity": "warning", "message": "schema drift: unknown_field field=vibration_mm_s version=2 float"}
+2026-12-03 14:31:12,586 INFO iot_pipeline.pipeline: batch of 100 processed in 0.01s
+2026-12-03 14:31:12,592 INFO iot_pipeline.pipeline: batch of 100 processed in 0.01s
+$ python -m iot_pipeline status
+readings 977
+dead_letter 23
+schema_events 15
+  drift: ('renamed_field', 'event_time', 1, 'ts')
+  drift: ('renamed_field', 'temperature_c', 1, 'temp')
+  drift: ('renamed_field', 'battery_pct', 1, 'battery')
+  drift: ('missing_field', 'battery_pct', 1, '')
+  drift: ('renamed_field', 'temperature_c', 2, 'readings_temperature_c')
+  drift: ('renamed_field', 'battery_pct', 2, 'power_battery_pct')
+  drift: ('renamed_field', 'humidity_pct', 2, 'readings_humidity')
+  drift: ('type_coerced', 'humidity_pct', 2, 'str')
+  drift: ('renamed_field', 'firmware', 2, 'fw')
+  drift: ('unknown_version', 'schema_version', 3, '')
+  drift: ('renamed_field', 'temperature_c', 2, 'temperature')
+  drift: ('missing_field', 'battery_pct', 2, '')
+  drift: ('missing_field', 'humidity_pct', 2, '')
+  drift: ('missing_field', 'firmware', 2, '')
+  drift: ('unknown_field', 'vibration_mm_s', 2, 'float')
+$ cat data/metrics.prom
+iot_alerts_total 7
+iot_flagged_total 19
+iot_messages_total 1000
+iot_rejected_total 23
+iot_schema_drift_total 15

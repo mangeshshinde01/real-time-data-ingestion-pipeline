@@ -1,0 +1,4 @@
+# Reference data used for enrichment.
+sensor-001: {site: pune, model: TH-100}
+sensor-002: {site: pune, model: TH-100}
+sensor-003: {site: chennai, model: TH-200}

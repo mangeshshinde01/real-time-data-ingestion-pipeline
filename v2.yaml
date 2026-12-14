@@ -1,0 +1,26 @@
+# Firmware 2.x: adds humidity and firmware version, renames some keys.
+# Backward compatible: only optional fields and new aliases.
+version: 2
+fields:
+  - {name: device_id, type: string, required: true, aliases: [device, sensor_id]}
+  - {name: event_time, type: timestamp, required: true, aliases: [ts, timestamp]}
+  - name: temperature_c
+    type: float
+    minimum: -50
+    maximum: 150
+    aliases:
+      - temp
+      - temperature
+      - {name: temp_f, convert: fahrenheit_to_celsius}
+      - readings_temperature_c
+  - name: battery_pct
+    type: integer
+    minimum: 0
+    maximum: 100
+    aliases: [battery, power_battery_pct]
+  - name: humidity_pct
+    type: float
+    minimum: 0
+    maximum: 100
+    aliases: [humidity, readings_humidity]
+  - {name: firmware, type: string, aliases: [fw, firmware_version]}

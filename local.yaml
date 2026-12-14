@@ -1,0 +1,6 @@
+source: {type: file, path: data/events.jsonl, checkpoint: data/checkpoint.json}
+schema_dir: schemas
+devices: config/devices.yaml
+warehouse: data/warehouse.db
+metrics_path: data/metrics.prom
+batch: {batch_size: 100, max_wait_seconds: 2}
